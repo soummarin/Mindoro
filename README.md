@@ -2,6 +2,22 @@
 
 > Cross-platform study productivity app built with **Flutter**, **Riverpod**, and **Supabase**, featuring an interactive offline **Demo Mode** for instant exploration.
 
+## Screenshots
+
+### Authentication & Focus Workspace
+
+| Sign In & Demo Mode | Home Dashboard (Midnight) | Active Focus & Linked Task |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/01_sign_in.png" width="230" alt="Sign In & Demo Mode" /> | <img src="docs/screenshots/02_home_dark.png" width="230" alt="Home Dashboard Dark" /> | <img src="docs/screenshots/03_pomodoro_active.png" width="230" alt="Active Pomodoro Timer" /> |
+
+### Tasks, Customization, Light Theme & Onboarding
+
+| Task Manager | Settings & Alarm Sound | Daylight Theme | Onboarding Flow |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/04_tasks.png" width="190" alt="Tasks Screen" /> | <img src="docs/screenshots/05_settings.png" width="190" alt="Settings Screen" /> | <img src="docs/screenshots/06_home_light.png" width="190" alt="Daylight Light Theme" /> | <img src="docs/screenshots/07_onboarding.png" width="190" alt="Onboarding Theme Step" /> |
+
+---
+
 ## Key Features
 
 - **Adaptive Pomodoro Timer**
