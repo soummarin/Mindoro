@@ -184,8 +184,9 @@ class _NavItem extends StatelessWidget {
             const SizedBox(height: 4),
             AnimatedDefaultTextStyle(
               duration: const Duration(milliseconds: 200),
-              style: TextStyle(
+              style: (Theme.of(context).textTheme.labelSmall ?? const TextStyle()).copyWith(
                 fontSize: 10,
+                letterSpacing: 0,
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                 color: isSelected 
                     ? MindoroColors.purpleLight

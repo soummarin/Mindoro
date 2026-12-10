@@ -196,6 +196,12 @@ class PomodoroNotifier extends StateNotifier<PomodoroState>
     await _onPhaseFinished();
   }
 
+  @visibleForTesting
+  void setRemainingForTest(int seconds) {
+    _targetEndTime = DateTime.now().add(Duration(seconds: seconds));
+    state = state.copyWith(remainingSeconds: seconds);
+  }
+
   void _resumeTicker() {
     _timer?.cancel();
     _targetEndTime ??= DateTime.now().add(Duration(seconds: state.remainingSeconds));

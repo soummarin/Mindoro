@@ -3,18 +3,18 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:mindoro/app/theme/mindoro_colors.dart';
 import 'package:mindoro/features/profile/data/models/app_theme_mode.dart';
 
-ThemeData buildAppTheme(AppThemeMode mode) {
+ThemeData buildAppTheme(AppThemeMode mode, {bool useGoogleFonts = true}) {
   return switch (mode) {
-    AppThemeMode.dark => _buildDarkTheme(),
-    AppThemeMode.light => _buildLightTheme(),
-    AppThemeMode.girly => _buildNeonTheme(),
+    AppThemeMode.dark => _buildDarkTheme(useGoogleFonts: useGoogleFonts),
+    AppThemeMode.light => _buildLightTheme(useGoogleFonts: useGoogleFonts),
+    AppThemeMode.girly => _buildNeonTheme(useGoogleFonts: useGoogleFonts),
   };
 }
 
 // ── Dark Theme ──────────────────────────────────────────────────────────────
 
-ThemeData _buildDarkTheme() {
-  final textTheme = _buildTextTheme(Brightness.dark);
+ThemeData _buildDarkTheme({bool useGoogleFonts = true}) {
+  final textTheme = _buildTextTheme(Brightness.dark, useGoogleFonts: useGoogleFonts);
   final scheme = ColorScheme.dark(
     surface: MindoroColors.navy,
     onSurface: MindoroColors.textPrimary,
@@ -33,13 +33,13 @@ ThemeData _buildDarkTheme() {
     onError: Colors.white,
     shadow: Colors.black,
   );
-  return _applyCommon(scheme, textTheme, Brightness.dark);
+  return _applyCommon(scheme, textTheme, Brightness.dark, useGoogleFonts: useGoogleFonts);
 }
 
 // ── Light Theme ─────────────────────────────────────────────────────────────
 
-ThemeData _buildLightTheme() {
-  final textTheme = _buildTextTheme(Brightness.light);
+ThemeData _buildLightTheme({bool useGoogleFonts = true}) {
+  final textTheme = _buildTextTheme(Brightness.light, useGoogleFonts: useGoogleFonts);
   final scheme = ColorScheme.light(
     surface: MindoroColors.lightBg,
     onSurface: MindoroColors.textPrimaryLight,
@@ -58,13 +58,13 @@ ThemeData _buildLightTheme() {
     onError: Colors.white,
     shadow: const Color(0x1A000000),
   );
-  return _applyCommon(scheme, textTheme, Brightness.light);
+  return _applyCommon(scheme, textTheme, Brightness.light, useGoogleFonts: useGoogleFonts);
 }
 
 // ── Neon Purple Theme (ex-girly) ────────────────────────────────────────────
 
-ThemeData _buildNeonTheme() {
-  final textTheme = _buildTextTheme(Brightness.dark);
+ThemeData _buildNeonTheme({bool useGoogleFonts = true}) {
+  final textTheme = _buildTextTheme(Brightness.dark, useGoogleFonts: useGoogleFonts);
   final scheme = ColorScheme.dark(
     surface: MindoroColors.neonBg,
     onSurface: MindoroColors.textPrimary,
@@ -83,7 +83,7 @@ ThemeData _buildNeonTheme() {
     onError: Colors.white,
     shadow: Colors.black,
   );
-  return _applyCommon(scheme, textTheme, Brightness.dark);
+  return _applyCommon(scheme, textTheme, Brightness.dark, useGoogleFonts: useGoogleFonts);
 }
 
 // ── Common ──────────────────────────────────────────────────────────────────
@@ -91,12 +91,14 @@ ThemeData _buildNeonTheme() {
 ThemeData _applyCommon(
   ColorScheme scheme,
   TextTheme textTheme,
-  Brightness brightness,
-) {
+  Brightness brightness, {
+  bool useGoogleFonts = true,
+}) {
   final isDark = brightness == Brightness.dark;
   return ThemeData(
     useMaterial3: true,
     brightness: brightness,
+    fontFamily: useGoogleFonts ? GoogleFonts.inter().fontFamily : 'Inter',
     colorScheme: scheme,
     scaffoldBackgroundColor: scheme.surface,
     textTheme: textTheme.apply(
@@ -237,8 +239,10 @@ ThemeData _applyCommon(
 
 // ── Typography ──────────────────────────────────────────────────────────────
 
-TextTheme _buildTextTheme(Brightness brightness) {
-  final base = GoogleFonts.interTextTheme();
+TextTheme _buildTextTheme(Brightness brightness, {bool useGoogleFonts = true}) {
+  final base = useGoogleFonts
+      ? GoogleFonts.interTextTheme()
+      : ThemeData(brightness: brightness).textTheme.apply(fontFamily: 'Inter');
   return base.copyWith(
     displayLarge: base.displayLarge?.copyWith(
       fontWeight: FontWeight.w800,
